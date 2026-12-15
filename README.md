@@ -1,6 +1,6 @@
-![Thorsten Weber, analytics engineer. I build and run the data stack of a telemedicine startup in Frankfurt. Ingestion: Python, AWS Lambda. Warehouse: Snowflake. Transformation: dbt, SQL. BI: Power BI, Apache Superset. A line drawing shows the data flow. It runs from three APIs through Python on AWS Lambda into Snowflake, then through dbt models to a bar chart.](banner.png)
+![Thorsten Weber, analytics engineer. I build and run the data stack of a telemedicine growup in Frankfurt. Ingestion: Python, AWS, Docker. Warehouse: Snowflake. Transformation: dbt, SQL. BI: Power BI, Apache Superset. Orchestration: Dagster. A line drawing shows the data flow. It runs from three APIs through Python on AWS Lambda into Snowflake, then through dbt models to a bar chart.](banner.png)
 
-I am an analytics engineer at a telemedicine startup of about 50 people in Frankfurt. I build and run its data stack, from API ingestion to the dashboards the business uses. On our four-person data team, I own data modeling, testing and access control.
+I am an AI analytics engineer at a telemedicine growup of about 90 people in Frankfurt. I build and run its data stack, from API ingestion to the dashboards the business uses. On our six-person data team, I own dbt, trained the data team, love data modeling and data quality. AI is my daily driver which I leverage for higher performance and full stack activities. 
 
 ## Four projects to start with
 
