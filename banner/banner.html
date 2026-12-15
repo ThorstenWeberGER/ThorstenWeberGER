@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile banner</title>
+<style>
+  /* Source of ../banner.png. Edit this file, then run: node banner/render.js (needs Playwright).
+     Design tokens and fonts copied from thorstenweberger.github.io (site/styles.css). */
+  @font-face { font-family: "Barlow"; src: url("fonts/barlow-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Barlow"; src: url("fonts/barlow-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "B612 Mono"; src: url("fonts/b612-mono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "B612 Mono"; src: url("fonts/b612-mono-700.woff2") format("woff2"); font-weight: 700; }
+
+  :root {
+    --paper: #f3f5f7; --ink: #161a26; --ink2: #4a5266; --rule: #b3bacb;
+    --wire: #7aa2f7; --grid: #7aa2f72b; --grid-bold: #7aa2f757;
+    --display: "Barlow Condensed", sans-serif; --body: "Barlow", sans-serif; --mono: "B612 Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 420px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  body { position: relative; font-family: var(--body); }
+
+  .ruler {
+    position: absolute; top: 0; left: 0; right: 0; height: 12px;
+    border-bottom: 1px solid var(--rule);
+    background-image:
+      linear-gradient(90deg, var(--ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink2) 1px, transparent 1px);
+    background-size: 80px 12px, 8px 5px;
+    background-repeat: repeat-x;
+  }
+  .bus { position: absolute; top: 12px; bottom: 30px; left: 40px; border-left: 2px solid var(--wire); }
+  .bus-top { position: absolute; top: 8px; left: 36px; width: 10px; height: 10px; border-radius: 50%; background: var(--wire); }
+  .gnd { position: absolute; bottom: 14px; left: 31px; width: 20px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .gnd span { display: block; border-top: 2px solid var(--wire); }
+  .gnd span:nth-child(1) { width: 20px; } .gnd span:nth-child(2) { width: 12px; } .gnd span:nth-child(3) { width: 4px; }
+
+  .col { position: absolute; left: 80px; top: 70px; width: 570px; }
+  .tap { position: relative; }
+  .tap::before { content: ""; position: absolute; top: 28px; left: -40px; width: 28px; border-top: 2px solid var(--wire); }
+  .tap::after { content: ""; position: absolute; top: 24px; left: -45px; width: 10px; height: 10px; border-radius: 50%; background: var(--wire); }
+  h1 { font: 700 64px/.92 var(--display); letter-spacing: .005em; text-transform: uppercase; }
+  .lead { margin-top: 26px; font: 400 22px/1.4 var(--body); max-width: 540px; text-wrap: balance; }
+  .stack { margin-top: 26px; font: 400 15px/1.7 var(--mono); color: var(--ink2); }
+  .stack b { font-weight: 400; color: var(--ink); }
+
+  .mount {
+    position: absolute; left: 676px; top: 56px; width: 484px; height: 316px;
+    border: 1.5px solid var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-bold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+  }
+  .mount svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg text { font: 700 13px var(--mono); fill: var(--ink); }
+  svg .soft { font-size: 11px; font-weight: 400; fill: var(--ink2); }
+  .plate {
+    position: absolute; left: 676px; top: 380px;
+    font: 600 13px/1.4 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2);
+  }
+</style>
+</head>
+<body>
+  <div class="ruler"></div>
+  <div class="bus"></div><div class="bus-top"></div>
+  <div class="gnd"><span></span><span></span><span></span></div>
+
+  <div class="col">
+    <h1 class="tap">Thorsten Weber,<br>analytics engineer.</h1>
+    <p class="lead">I build and run the data stack of a telemedicine startup in Frankfurt.</p>
+    <p class="stack">
+      <b>Ingestion:</b> Python, AWS Lambda &nbsp; <b>Warehouse:</b> Snowflake<br>
+      <b>Transformation:</b> dbt, SQL &nbsp; <b>BI:</b> Power BI, Apache Superset
+    </p>
+  </div>
+
+  <!-- Pictogram of the stack, drawn in the portfolio's card style:
+       #161a26 2px strokes, white fills, one element in wire blue. -->
+  <div class="mount" aria-hidden="true">
+    <svg viewBox="0 0 484 316" focusable="false">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#161a26"/>
+        </marker>
+      </defs>
+      <g stroke="#161a26" stroke-width="2" fill="none">
+        <!-- 1 API sources -->
+        <rect x="30" y="48" width="74" height="30" fill="#fff"/>
+        <rect x="30" y="92" width="74" height="30" fill="#fff"/>
+        <rect x="30" y="136" width="74" height="30" fill="#fff"/>
+        <!-- 2 Lambda -->
+        <rect x="150" y="80" width="88" height="54" fill="#fff"/>
+        <path d="M104 63 H126 V107 H148" marker-end="url(#arr)"/>
+        <path d="M104 107 H148" />
+        <path d="M104 151 H126 V107" />
+        <!-- 3 Snowflake (cylinder) -->
+        <path d="M286 66 v82 a52 13 0 0 0 104 0 v-82" fill="#fff"/>
+        <ellipse cx="338" cy="66" rx="52" ry="13" fill="#fff"/>
+        <path d="M238 107 H284" marker-end="url(#arr)"/>
+        <!-- 4 dbt models (the blue element) -->
+        <rect x="262" y="214" width="56" height="26" fill="#7aa2f7"/>
+        <rect x="358" y="214" width="56" height="26" fill="#7aa2f7"/>
+        <path d="M318 227 H356" marker-end="url(#arr)"/>
+        <path d="M312 172 V212" marker-end="url(#arr)"/>
+        <path d="M386 212 V172" marker-end="url(#arr)"/>
+        <!-- 5 BI chart -->
+        <path d="M430 66 V146 H470" />
+        <rect x="438" y="116" width="8" height="30" fill="#161a26"/>
+        <rect x="450" y="98" width="8" height="48" fill="#161a26"/>
+        <rect x="462" y="82" width="8" height="64" fill="#7aa2f7" stroke="none"/>
+        <path d="M390 107 H426" marker-end="url(#arr)"/>
+      </g>
+      <text x="44" y="68">API</text><text x="44" y="112">API</text><text x="44" y="156">API</text>
+      <text x="162" y="104">Python</text><text class="soft" x="162" y="122">AWS Lambda</text>
+      <text x="300" y="114">Snowflake</text>
+      <text x="280" y="268" class="soft">dbt · SQL models</text>
+      <text x="420" y="172" class="soft">Power BI</text>
+      <text x="420" y="188" class="soft">Superset</text>
+    </svg>
+  </div>
+  <div class="plate">From API to dashboard</div>
+</body>
+</html>
